@@ -115,6 +115,8 @@ class Eyeliner(Subscriber):
         self.blue_vals, self.fblue_vals = [], []
 
         self.update_base_sizes()
+        # Alignment callbacks need colors as soon as subscriptions begin.
+        self.update_color_prefs()
         self.update_blues_display_settings()
         self.oncurves_on = getGlyphViewDisplaySettings().get('OnCurvePoints')
         self.anchors_on = getGlyphViewDisplaySettings().get('Anchors')
@@ -168,7 +170,6 @@ class Eyeliner(Subscriber):
 
         if self.f != None:
             self.update_font_info()
-        self.update_color_prefs()
         
         self.check_oncurves()
         self.check_anchors()
